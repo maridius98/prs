@@ -1,0 +1,26 @@
+{
+  "configurations": [
+    {
+      "name": "CUDA",
+      "compilerPath": "/usr/bin/clang++",   // or g++, MSVC etc.
+      "cStandard": "c17",
+      "cppStandard": "c++17",
+      "intelliSenseMode": "clang-x64",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "/usr/local/cuda/include"
+      ],
+      "defines": [
+        "__CUDACC__"
+      ],
+      "browse": {
+        "path": [
+          "${workspaceFolder}",
+          "/usr/local/cuda/include"
+        ],
+        "limitSymbolsToIncludedHeaders": true
+      }
+    }
+  ],
+  "version": 4
+}

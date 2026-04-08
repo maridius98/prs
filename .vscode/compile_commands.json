@@ -1,0 +1,7 @@
+[
+  {
+    "directory": "${workspaceFolder}",
+    "command": "/usr/local/cuda/bin/nvcc -std=c++17 -Xcompiler -fPIC -I/usr/local/cuda/include my_kernel.cu",
+    "file": "src/my_kernel.cu"
+  }
+]

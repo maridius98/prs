@@ -1,0 +1,42 @@
+{
+  // Make VS Code treat CUDA headers correctly
+  "files.associations": {
+    "*.cuh": "cuda-cpp",
+    "*.cu": "cuda-cpp"
+  },
+
+  // Let cpptools work inside notebooks
+  "C_Cpp.notebookIntelliSense.enable": true,
+  // run code analysis automatically
+  "C_Cpp.codeAnalysis.runAutomatically": true,
+  "C_Cpp.codeAnalysis.clangTidy.enabled": true,
+
+  // System-specific include paths
+  "C_Cpp.default.includePath": [
+    "${workspaceFolder}/**",
+    "/usr/local/cuda/include"   // Linux/WSL
+    // "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.8/include" // Windows
+  ],
+  "C_Cpp.default.compilerPath": "/usr/bin/clang++",   // or /usr/bin/g++ (Linux)
+  // "C_Cpp.default.compilerPath": "C:/Program Files/LLVM/bin/clang++.exe", // Windows example
+  "C_Cpp.default.defines": [
+    "__CUDACC__",
+    "CUDA_VERSION=12080"   // optional: helps cpptools pick the right prototypes
+  ],
+  "C_Cpp.default.intelliSenseMode": "clang-x64",  // or "gcc-x64", "msvc-x64"
+
+  // Optional: format CUDA/C++ code with clang-format
+  "[cuda-cpp]": {
+    "editor.defaultFormatter": "xaver.clang-format"
+  },
+  "[cpp]": {
+    "editor.defaultFormatter": "xaver.clang-format"
+  },
+
+  // Handy if you use a terminal inside VS Code
+  "terminal.integrated.env.linux": {
+    "PATH": "/usr/local/cuda/bin:${env:PATH}",
+    "LD_LIBRARY_PATH": "/usr/local/cuda/lib64:${env:LD_LIBRARY_PATH}"
+},
+"C_Cpp.errorSquiggles": "enabled"
+}
